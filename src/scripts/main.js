@@ -45,7 +45,7 @@ const barObserver = new IntersectionObserver((entries) => {
     });
     actionBar.classList.toggle('cachee', visibleForms.size > 0);
 });
-document.querySelectorAll('#resaRapide, #contact, .bande').forEach((el) => barObserver.observe(el));
+document.querySelectorAll('.hero-actions, #contact, .bande').forEach((el) => barObserver.observe(el));
 
 // ===========================
 // Réservation : la formule et la date choisies sont reportées dans le formulaire
@@ -56,15 +56,10 @@ if (contactForm) {
     const formule = document.getElementById('formule');
     const date = document.getElementById('date');
     const message = document.getElementById('message');
-    const resaRapide = document.getElementById('resaRapide');
-    const resaFormule = document.getElementById('resa-formule');
-    const resaDate = document.getElementById('resa-date');
     let autoMessage = '';
 
     const now = new Date();
-    const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
-    date.min = today;
-    resaDate.min = today;
+    date.min = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 
     // Propose un début de message, sans jamais écraser ce que la personne a écrit
     const updateMessage = () => {
@@ -81,16 +76,9 @@ if (contactForm) {
 
     const goToForm = () => {
         updateMessage();
-        document.getElementById('contact').scrollIntoView();
+        contactForm.scrollIntoView();
         document.getElementById('name').focus({ preventScroll: true });
     };
-
-    resaRapide.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (resaFormule.value) formule.value = resaFormule.value;
-        if (resaDate.value) date.value = resaDate.value;
-        goToForm();
-    });
 
     document.querySelectorAll('[data-formule]').forEach((link) => {
         link.addEventListener('click', (e) => {

@@ -20,25 +20,15 @@
                     Pas d'inquiétude, je suis là pour lui !
                 </p>
 
-                <form id="resaRapide" class="resa" action="#contact">
-                    <div class="champ">
-                        <label for="resa-formule">Formule</label>
-                        <select id="resa-formule">
-                            <include src="partials/formules.html"></include>
-                        </select>
-                    </div>
-                    <div class="champ">
-                        <label for="resa-date">Date souhaitée</label>
-                        <input type="date" id="resa-date">
-                    </div>
-                    <button type="submit" class="btn btn-reserver">Réserver une garde</button>
-                    <p class="resa-note"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> <span><strong>Première visite offerte</strong></span></p>
-                </form>
+                <div class="actions hero-actions">
+                    <a href="#contactForm" class="btn btn-reserver">Réserver une garde</a>
+                    <a href="tel:0601055082" class="btn btn-contour"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> <span>Contactez-moi : 06 01 05 50 82</span></a>
+                </div>
 
-                <p class="hero-contact">
-                    <a href="tel:0601055082"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> <span>Contactez-moi</span> <strong>06 01 05 50 82</strong></a>
-                    <span>Du lundi au vendredi</span>
-                </p>
+                <ul class="hero-atouts">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Première visite offerte</li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Du lundi au vendredi</li>
+                </ul>
             </div>
 
             <div class="medaillon hero-photo">
@@ -72,7 +62,7 @@
                     pendant votre absence.
                 </p>
                 <div class="actions">
-                    <a href="#contact" class="btn btn-reserver">Réserver une garde</a>
+                    <a href="#contactForm" class="btn btn-reserver">Réserver une garde</a>
                     <a href="#tarifs" class="btn btn-contour">Voir les tarifs</a>
                 </div>
             </div>
@@ -125,17 +115,17 @@
                         <li>
                             <span class="tarif-nom">Demi-journée<span class="tarif-desc">Garde et promenade</span></span>
                             <span class="tarif-prix">25 €</span>
-                            <a href="#contact" class="btn btn-ligne" data-formule="Demi-journée (25 €)" aria-label="Réserver : Demi-journée (25 €)">Réserver</a>
+                            <a href="#contactForm" class="btn btn-ligne" data-formule="Demi-journée (25 €)" aria-label="Réserver : Demi-journée (25 €)">Réserver</a>
                         </li>
                         <li>
                             <span class="tarif-nom">Journée complète<span class="tarif-desc">Prise en charge complète</span></span>
                             <span class="tarif-prix">50 €</span>
-                            <a href="#contact" class="btn btn-ligne" data-formule="Journée complète (50 €)" aria-label="Réserver : Journée complète (50 €)">Réserver</a>
+                            <a href="#contactForm" class="btn btn-ligne" data-formule="Journée complète (50 €)" aria-label="Réserver : Journée complète (50 €)">Réserver</a>
                         </li>
                         <li>
                             <span class="tarif-nom">Sortie hygiène<span class="tarif-desc">Sortie courte de 15 minutes</span></span>
                             <span class="tarif-prix">15 €</span>
-                            <a href="#contact" class="btn btn-ligne" data-formule="Sortie hygiène (15 €)" aria-label="Réserver : Sortie hygiène (15 €)">Réserver</a>
+                            <a href="#contactForm" class="btn btn-ligne" data-formule="Sortie hygiène (15 €)" aria-label="Réserver : Sortie hygiène (15 €)">Réserver</a>
                         </li>
                     </ul>
                     <p class="tarif-offre"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> <span><strong>Première visite offerte</strong> pour faire connaissance avec votre compagnon et
@@ -148,17 +138,17 @@
                         <li>
                             <span class="tarif-nom">1 à 3 jours</span>
                             <span class="tarif-prix">30 €/j</span>
-                            <a href="#contact" class="btn btn-ligne" data-formule="Pension 1 à 3 jours (30 €/j)" aria-label="Réserver : Pension 1 à 3 jours (30 €/j)">Réserver</a>
+                            <a href="#contactForm" class="btn btn-ligne" data-formule="Pension 1 à 3 jours (30 €/j)" aria-label="Réserver : Pension 1 à 3 jours (30 €/j)">Réserver</a>
                         </li>
                         <li>
                             <span class="tarif-nom">3 à 7 jours</span>
                             <span class="tarif-prix">25 €/j</span>
-                            <a href="#contact" class="btn btn-ligne" data-formule="Pension 3 à 7 jours (25 €/j)" aria-label="Réserver : Pension 3 à 7 jours (25 €/j)">Réserver</a>
+                            <a href="#contactForm" class="btn btn-ligne" data-formule="Pension 3 à 7 jours (25 €/j)" aria-label="Réserver : Pension 3 à 7 jours (25 €/j)">Réserver</a>
                         </li>
                         <li>
                             <span class="tarif-nom">7 jours et +</span>
                             <span class="tarif-prix">20 €/j</span>
-                            <a href="#contact" class="btn btn-ligne" data-formule="Pension 7 jours et + (20 €/j)" aria-label="Réserver : Pension 7 jours et + (20 €/j)">Réserver</a>
+                            <a href="#contactForm" class="btn btn-ligne" data-formule="Pension 7 jours et + (20 €/j)" aria-label="Réserver : Pension 7 jours et + (20 €/j)">Réserver</a>
                         </li>
                     </ul>
                 </div>
@@ -169,17 +159,17 @@
                         <li>
                             <span class="tarif-nom">Visite courte<span class="tarif-desc">Nourriture, eau, litière</span></span>
                             <span class="tarif-prix">12 €</span>
-                            <a href="#contact" class="btn btn-ligne" data-formule="Visite courte (12 €)" aria-label="Réserver : Visite courte (12 €)">Réserver</a>
+                            <a href="#contactForm" class="btn btn-ligne" data-formule="Visite courte (12 €)" aria-label="Réserver : Visite courte (12 €)">Réserver</a>
                         </li>
                         <li>
                             <span class="tarif-nom">Visite complète<span class="tarif-desc">Un petit moment passé avec le chat</span></span>
                             <span class="tarif-prix">20 €</span>
-                            <a href="#contact" class="btn btn-ligne" data-formule="Visite complète (20 €)" aria-label="Réserver : Visite complète (20 €)">Réserver</a>
+                            <a href="#contactForm" class="btn btn-ligne" data-formule="Visite complète (20 €)" aria-label="Réserver : Visite complète (20 €)">Réserver</a>
                         </li>
                         <li>
                             <span class="tarif-nom">Visite étendue<span class="tarif-desc">Médicaments, plantes, courrier, etc.</span></span>
                             <span class="tarif-prix">25 €</span>
-                            <a href="#contact" class="btn btn-ligne" data-formule="Visite étendue (25 €)" aria-label="Réserver : Visite étendue (25 €)">Réserver</a>
+                            <a href="#contactForm" class="btn btn-ligne" data-formule="Visite étendue (25 €)" aria-label="Réserver : Visite étendue (25 €)">Réserver</a>
                         </li>
                     </ul>
                 </div>
@@ -213,7 +203,7 @@
                         des résidents à travers des temps d'échange, de stimulation et de lien affectif.</p>
                 </div>
                 <div class="actions">
-                    <a href="#contact" class="btn btn-reserver">Réserver une garde</a>
+                    <a href="#contactForm" class="btn btn-reserver">Réserver une garde</a>
                 </div>
             </div>
         </div>
@@ -303,7 +293,7 @@
             <div class="zone">
                 <p><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> <span><strong>Zone de prise en charge :</strong> Principalement sur Brest et alentours</span></p>
                 <p><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg> <span><strong>Horaires de prise en charge :</strong> Du lundi au vendredi de 9h à 17h</span></p>
-                <a href="#contact" class="btn btn-reserver">Réserver une garde</a>
+                <a href="#contactForm" class="btn btn-reserver">Réserver une garde</a>
             </div>
         </div>
     </section>

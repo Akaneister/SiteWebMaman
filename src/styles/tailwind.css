@@ -174,17 +174,12 @@
     from { transform: rotate(-120deg); opacity: 0; }
   }
 
-  .resa { @apply mt-7 bg-white rounded-2xl p-5 grid gap-4 sm:grid-cols-2 max-w-[600px]; }
-  .resa .btn { @apply text-xl; }
-  .resa-note { @apply flex items-center justify-center gap-2 text-base; }
-  .resa-note .icon { @apply w-5 h-5 text-ocean; stroke-width: 3; }
+  .hero-actions .btn { @apply min-h-[60px] text-xl w-full sm:w-auto sm:px-8; }
+  .hero-actions .btn-contour { @apply sm:px-6 text-lg; }
 
-  .hero-contact { @apply mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-base; }
-  .hero-contact a { @apply inline-flex items-center gap-2 py-2; }
-  .hero-contact a:hover strong { @apply underline; }
-  .hero-contact strong { @apply text-xl font-titre; }
-  .tel { @apply font-titre text-lg; }
-  .hero-contact .icon { @apply w-5 h-5 text-ocean; }
+  .hero-atouts { @apply mt-6 flex flex-wrap gap-x-7 gap-y-2 font-bold text-marine; }
+  .hero-atouts li { @apply flex items-center gap-2; }
+  .hero-atouts .icon { @apply w-5 h-5 text-ocean; stroke-width: 3; }
 
   /* ===== Champs ===== */
   .champ label { @apply block mb-1.5 font-titre font-semibold text-base text-marine; }
@@ -286,7 +281,7 @@
   .coordonnees a:hover { @apply decoration-white; }
   .coordonnees .coord-tel { @apply font-titre font-bold text-3xl text-white no-underline; }
 
-  .formulaire { @apply bg-white rounded-2xl p-6 md:p-9 grid gap-5 sm:grid-cols-2; }
+  .formulaire { @apply scroll-mt-4 bg-white rounded-2xl p-6 md:p-9 grid gap-5 sm:grid-cols-2; }
   .formulaire :focus-visible { outline-color: theme('colors.ocean'); }
   .champ-large { @apply sm:col-span-2; }
   .formulaire .btn { @apply text-xl min-h-[60px]; }
