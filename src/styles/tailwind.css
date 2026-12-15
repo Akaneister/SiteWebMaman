@@ -255,6 +255,7 @@
   .avis-avatar { @apply flex items-center justify-center bg-ocean text-white font-titre font-bold; }
   .avis-nom { @apply font-bold text-marine leading-tight; }
   .avis-date { @apply text-base text-ardoise; }
+  .avis-lien { @apply inline-block mt-3 py-1 text-ocean font-bold underline underline-offset-4; }
   .avis-vide { @apply mb-6 text-xl max-w-[40em]; }
 
   /* ===== Lieux ===== */

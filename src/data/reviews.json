@@ -1,5 +1,14 @@
 {
-  "rating": null,
-  "count": 0,
-  "reviews": []
+  "rating": 5,
+  "count": 1,
+  "reviews": [
+    {
+      "author": "Joselyn Damas",
+      "photo": "",
+      "rating": 5,
+      "text": "« C’est un vrai plaisir de pouvoir lui confier nos chiens les yeux fermés. »",
+      "date": "Visite en octobre 2026",
+      "url": "https://www.google.com/maps?cid=16204803697647935248"
+    }
+  ]
 }

@@ -254,6 +254,9 @@
                             </div>
                             <p class="avis-stars" aria-label="Note de {{ review.rating }} sur 5">{{ review.stars }}<span class="avis-stars-empty">{{ review.emptyStars }}</span></p>
                             <p class="avis-text">{{ review.text }}</p>
+                            <if condition="review.url">
+                                <a href="{{ review.url }}" target="_blank" rel="noopener" class="avis-lien">Lire l'avis complet sur Google</a>
+                            </if>
                         </article>
                     </each>
                 </div>

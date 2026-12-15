@@ -1,12 +1,14 @@
 // Récupère les avis Google (API Places New) et les écrit dans src/data/reviews.json.
-// Sans GOOGLE_PLACES_API_KEY / GOOGLE_PLACE_ID, le fichier existant est conservé tel quel.
+// Sans GOOGLE_PLACES_API_KEY, le fichier existant est conservé tel quel.
 import { writeFile } from 'node:fs/promises';
 
 const OUT = 'src/data/reviews.json';
-const { GOOGLE_PLACES_API_KEY: apiKey, GOOGLE_PLACE_ID: placeId } = process.env;
+const apiKey = process.env.GOOGLE_PLACES_API_KEY;
+// Identifiant public de la fiche Google d'ADOG
+const placeId = process.env.GOOGLE_PLACE_ID || 'ChIJNYkyCRvH1SUREN89NRsH4-A';
 
-if (!apiKey || !placeId) {
-  console.log('fetch-reviews: GOOGLE_PLACES_API_KEY ou GOOGLE_PLACE_ID absent, avis inchangés.');
+if (!apiKey) {
+  console.log('fetch-reviews: GOOGLE_PLACES_API_KEY absent, avis inchangés.');
   process.exit(0);
 }
 
