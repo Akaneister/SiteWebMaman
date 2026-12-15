@@ -4,14 +4,15 @@ import posthtml from 'posthtml';
 import expressions from 'posthtml-expressions';
 import include from 'posthtml-include';
 import { minify } from 'html-minifier-terser';
+import { SITE_URL, structuredData } from '../src/data/structured-data.mjs';
 
 const PAGES = [
   {
     src: 'src/pages/index.html',
     out: 'dist/index.html',
     locals: {
-      title: "Dog sitting à Brest et alentours – Garde de chien - Promenades | ADOG",
-      description: 'Service de dog-sitting professionnel à Brest et alentours. Promenades, garde en journée et médiation animale.',
+      title: "Dog sitting à Brest : garde de chien et promenades | ADOG",
+      description: 'Dog sitting à Brest et alentours : garde de chien en journée (25 € la demi-journée), pension, promenades, visites à domicile. Première visite offerte.',
       ogTitle: 'ADOG – Dog sitting à Brest et alentours',
       ogDescription: 'Service de dog sitting à Brest et alentours : garde de chien à domicile, promenades et soins personnalisés.',
       ogUrl: 'https://adogpetsitting.fr/',
@@ -28,7 +29,7 @@ const PAGES = [
       ogTitle: 'Médiation Animale – ADOG Brest',
       ogDescription: "Médiation animale à Brest : accompagnement émotionnel et thérapeutique avec l'animal.",
       ogUrl: 'https://adogpetsitting.fr/mediation.html',
-      homePrefix: 'index.html',
+      homePrefix: './',
       navActive: 'mediation',
     },
   },
@@ -41,7 +42,7 @@ const PAGES = [
       ogTitle: 'Prévention des morsures de chien – Ateliers scolaires ADOG',
       ogDescription: 'Ateliers ludiques pour apprendre aux enfants les bons réflexes face aux chiens. Écoles et collèges de Brest et alentours.',
       ogUrl: 'https://adogpetsitting.fr/prevention-morsures.html',
-      homePrefix: 'index.html',
+      homePrefix: './',
       navActive: 'prevention',
     },
   },
@@ -84,10 +85,22 @@ async function buildPage({ src, out, locals }, googleReviews) {
     expressions({ locals: { ...locals, googleReviews } }),
   ]).process(html);
 
-  const finalHtml = await minify(result.html, MINIFY_OPTIONS);
+  const withData = result.html.replace('</head>', () => `${structuredData(locals.navActive)}</head>`);
+  const finalHtml = await minify(withData, MINIFY_OPTIONS);
 
   await writeFile(out, finalHtml, 'utf8');
   console.log(`Built ${out}`);
+}
+
+// Plan du site et consignes pour les moteurs de recherche
+async function buildSeoFiles() {
+  const urls = PAGES.map(({ locals }) => `  <url><loc>${locals.ogUrl}</loc></url>`).join('\n');
+  await writeFile(
+    'dist/sitemap.xml',
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+    'utf8',
+  );
+  await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`, 'utf8');
 }
 
 async function buildAll() {
@@ -96,6 +109,7 @@ async function buildAll() {
   for (const page of PAGES) {
     await buildPage(page, googleReviews);
   }
+  await buildSeoFiles();
 }
 
 await buildAll();

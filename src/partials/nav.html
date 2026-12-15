@@ -1,22 +1,26 @@
-<nav id="navbar" class="fixed top-0 left-0 right-0 z-[1000] bg-[rgba(255,255,255,0.98)] shadow-card transition-all duration-300">
-    <div class="container flex justify-between items-center py-3">
-        <a href="{{ homePrefix }}#accueil" aria-label="Retour à l'accueil ADOG" class="py-1">
-            <img src="assets/logo.png" alt="ADOG Logo" class="h-14 w-auto">
+<include src="partials/icons.html"></include>
+<a href="#contenu" class="skip-link">Aller au contenu</a>
+<nav id="navbar" class="navbar" aria-label="Navigation principale">
+    <div class="wrap navbar-inner">
+        <a href="{{ homePrefix }}#accueil" aria-label="Retour à l'accueil ADOG" class="navbar-logo">
+            <img src="assets/logo.png" alt="ADOG Logo" width="120" height="135">
         </a>
 
-        <ul class="nav-menu">
+        <ul class="nav-menu" id="nav-menu">
             <li><a href="{{ homePrefix }}#accueil">Accueil</a></li>
             <li><a href="{{ homePrefix }}#services">Services</a></li>
-            <li><a href="{{ homePrefix }}#lieux">Lieux</a></li>
-            <li><a href="{{ homePrefix }}#qualifications">Qualifications</a></li>
             <li><a href="{{ homePrefix }}#tarifs">Tarifs</a></li>
+            <li><a href="{{ homePrefix }}#qualifications">Qualifications</a></li>
             <li><a href="{{ homePrefix }}#avis">Avis</a></li>
-            <li><a href="mediation.html" class="{{ navActive === 'mediation' ? 'active-link' : '' }}">Médiation</a></li>
-            <li><a href="prevention-morsures.html" class="{{ navActive === 'prevention' ? 'active-link' : '' }}">Ateliers</a></li>
-            <li><a href="{{ homePrefix }}#contact" class="btn-nav">Contact</a></li>
+            <li><a href="{{ homePrefix }}#lieux">Lieux</a></li>
+            <li><a href="mediation.html" class="{{ navActive === 'mediation' ? 'page-active' : '' }}">Médiation</a></li>
+            <li><a href="prevention-morsures.html" class="{{ navActive === 'prevention' ? 'page-active' : '' }}">Ateliers</a></li>
+            <li><a href="{{ homePrefix }}#contact">Contact</a></li>
         </ul>
 
-        <button class="menu-toggle" aria-label="Ouvrir le menu">
+        <a href="{{ homePrefix }}#contact" class="btn btn-reserver btn-nav">Réserver une garde</a>
+
+        <button type="button" class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
             <span></span><span></span><span></span>
         </button>
     </div>
