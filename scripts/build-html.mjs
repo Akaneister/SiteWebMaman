@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { watch } from 'node:fs';
+import { createHash } from 'node:crypto';
 import posthtml from 'posthtml';
 import expressions from 'posthtml-expressions';
 import include from 'posthtml-include';
@@ -77,6 +78,17 @@ async function loadReviews() {
   };
 }
 
+// Ajoute une empreinte du contenu à l'adresse du style et du script : les navigateurs
+// ne réutilisent jamais une ancienne version gardée en cache.
+async function versioned(file) {
+  try {
+    const hash = createHash('sha256').update(await readFile(`dist/${file}`)).digest('hex').slice(0, 8);
+    return `${file}?v=${hash}`;
+  } catch {
+    return file; // fichier pas encore généré (npm run dev)
+  }
+}
+
 async function buildPage({ src, out, locals }, googleReviews) {
   const html = await readFile(src, 'utf8');
 
@@ -85,7 +97,11 @@ async function buildPage({ src, out, locals }, googleReviews) {
     expressions({ locals: { ...locals, googleReviews } }),
   ]).process(html);
 
-  const withData = result.html.replace('</head>', () => `${structuredData(locals.navActive)}</head>`);
+  const [css, js] = [await versioned('style.css'), await versioned('main.js')];
+  const withData = result.html
+    .replace('href="style.css"', `href="${css}"`)
+    .replace('src="main.js"', `src="${js}"`)
+    .replace('</head>', () => `${structuredData(locals.navActive)}</head>`);
   const finalHtml = await minify(withData, MINIFY_OPTIONS);
 
   await writeFile(out, finalHtml, 'utf8');
